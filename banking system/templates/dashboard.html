@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard - Bank Account</title>
+    <link rel="stylesheet" href="/static/style.css">
+    <style>
+        .main-title { margin-bottom: 0;}
+        .dash-top {
+            background: #ffffff;
+            padding: 38px 0 18px 0;
+            border-bottom: 1px solid #e3e3e3;
+            margin-bottom: 10px;
+            text-align: center;
+        }
+        .info-row {
+            max-width: 850px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            padding: 22px 10px;
+            background: #f6f7fa;
+            border-radius: 10px;
+        }
+        .info-box {
+            flex: 1;
+            min-width: 210px;
+            margin: 10px;
+            background: #eefaff;
+            padding: 18px 22px;
+            border-radius: 8px;
+            font-size: 1.12em;
+            color: #164491;
+        }
+        .dash-actions {
+            max-width: 850px;
+            margin: 22px auto 16px auto;
+            display: flex;
+            gap: 12px;
+        }
+        .dash-actions a { flex: 1; }
+        .dash-actions button { width: 100%; }
+        .transaction-details {
+            text-align: center;
+            margin: 20px auto;
+            font-weight: 500;
+            color: #af5a5a;
+            font-size: 1.08em;
+            padding: 8px 0 8px 0;
+            max-width: 900px;
+        }
+        .transaction-details div {
+            margin-bottom: 8px;
+        }
+        .table-wrapper {
+            max-width: 1100px;
+            margin: 0 auto 30px auto;
+            padding: 22px 0 8px 0;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #fffdfa;
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        th, td {
+            border-bottom: 1px solid #e5d5d5;
+            padding: 16px 10px;
+            text-align: center;
+        }
+        th {
+            background: #ffe2e2;
+            color: #af5a5a;
+            font-size: 1.08em;
+            font-weight: 700;
+        }
+        td {
+            font-size: 1em;
+            color: #463232;
+        }
+    </style>
+</head>
+<body>
+    <div class="main-title">Dashboard</div>
+    <div class="dash-top">
+        Welcome back, <b>{{ user['username'] }}</b>
+    </div>
+    <div class="info-row">
+        <div class="info-box">
+            <div>Account No:</div>
+            <b>{{ user['account_number'] }}</b>
+        </div>
+        <div class="info-box">
+            <div>Account Type:</div>
+            <b>{{ user['account_type'] }}</b>
+        </div>
+        <div class="info-box">
+            <div>Balance:</div>
+            <b>₹{{ user['balance'] }}</b>
+        </div>
+    </div>
+    <div class="dash-actions">
+        <a href="/send_money"><button>Send Money</button></a>
+        <a href="/logout"><button style="background: #cb8d8d;">Logout</button></a>
+    </div>
+    <div class="transaction-details">
+        {% for txn in transactions %}
+            <div>
+                {{ txn.details }} | Amount: ₹{{ txn.amount }} | Type: {{ txn.type }} | Date: {{ txn.created_at }}
+            </div>
+        {% endfor %}
+    </div>
+    <div class="table-wrapper">
+        <h2 style="margin-top:18px; color:#af5a5a;">Transactions</h2>
+        <table>
+            <tr>
+                <th style="width:18%;">Date</th>
+                <th style="width:18%;">Type</th>
+                <th style="width:18%;">Amount</th>
+                <th style="width:46%;">Details</th>
+            </tr>
+            {% for txn in transactions %}
+            <tr>
+                <td>{{ txn['created_at'] }}</td>
+                <td>{{ txn['type'] }}</td>
+                <td>{{ txn['amount'] }}</td>
+                <td>{{ txn['details'] }}</td>
+            </tr>
+            {% endfor %}
+        </table>
+    </div>
+</body>
+</html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Send Money - Bank</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="main-title">Send Money</div>
+    <div class="page-wrap">
+        <div class="form-container">
+            {% if error_msg %}
+            <div class="centered-error">{{ error_msg }}</div>
+            {% endif %}
+            <form action="/send_money" method="POST">
+                <label>Your Account Number:</label>
+                <input type="text" value="{{ user['account_number'] }}" readonly>
+                <label>Receiver Account Number:</label>
+                <input type="text" name="to_account" required>
+                <label>Amount:</label>
+                <input type="number" name="amount" min="1" required>
+                <label>Your Password:</label>
+                <input type="password" name="password" required>
+                <button type="submit">Send</button>
+            </form>
+            <p style="text-align:center; margin-top: 18px;">
+                <a href="/dashboard">Back to Dashboard</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Bank Management System - Login</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="main-title">Bank Management System</div>
+    <div class="page-wrap">
+        <div class="form-container">
+            <form action="/login" method="POST">
+                <label>Username:</label>
+                <input type="text" name="username" required>
+                <label>Password:</label>
+                <input type="password" name="password" required>
+                <button type="submit">Sign In</button>
+            </form>
+            <p>New user? <a href="/register">Sign Up</a></p>
+        </div>
+    </div>
+</body>
+</html>

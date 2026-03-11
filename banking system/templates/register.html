@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register Account</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="main-title">Open Your Bank Account</div>
+    <div class="page-wrap">
+        <div class="form-container">
+            <div class="desc" style="text-align:center; margin-bottom: 16px;">
+                Create your account! Please fill every field correctly.
+            </div>
+            <form action="/register" method="POST" enctype="multipart/form-data">
+                <label>Full Name:</label>
+                <input type="text" name="username" required>
+                <label>Password:</label>
+                <input type="password" name="password" required>
+                <label>Account Type:</label>
+                <select name="account_type">
+                    <option value="savings">Savings</option>
+                    <option value="current">Current</option>
+                </select>
+                <label>Initial Deposit (minimum ₹500):</label>
+                <input type="number" name="balance" min="500" required>
+                <label>Phone Number:</label>
+                <input type="tel" name="phone" pattern="[0-9]{10,15}" required>
+                <label>Email:</label>
+                <input type="email" name="email" required>
+                <label>Date of Birth:</label>
+                <input type="date" name="dob" required>
+                <label>Aadhaar Photo Upload:</label>
+                <input type="file" name="aadhaar_photo" accept=".jpg,.jpeg,.png,.pdf" required>
+                <label>Signature Photo Upload:</label>
+                <input type="file" name="signature_photo" accept=".jpg,.jpeg,.png,.pdf" required>
+                <label>Your Photo:</label>
+                <input type="file" name="photo" accept="image/*" required>
+                <button type="submit">Create Account</button>
+            </form>
+            <p style="text-align:center; margin-top: 18px;">
+                Already have an account? <a href="/">Sign In</a>
+            </p>
+        </div>
+    </div>
+</body>
+</html>
